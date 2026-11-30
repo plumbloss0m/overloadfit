@@ -2259,6 +2259,10 @@
         return text;
       }
       const msg = r.data?.error?.message || `HTTP ${r.status}`;
+      if (r.status === 402 || /prepay|credits are depleted|billing/i.test(msg)) {
+        // 결제(선불)에 연결된 프로젝트인데 크레딧이 0원 → 모델을 바꿔도 소용없음
+        throw new AiError('이 키의 구글 프로젝트가 선불 결제에 연결돼 있는데 크레딧이 0원이에요. 결제 연결이 없는 새 프로젝트에서 키를 만들면 무료로 쓸 수 있어요', 'credit');
+      }
       if (r.status === 400 && /api key/i.test(msg)) throw new AiError('API 키가 올바르지 않아요', 'key');
       if (r.status === 401 || r.status === 403) throw new AiError('API 키 권한을 확인해 주세요', 'key');
       if (r.status === 429) throw new AiError(msg, 'quota');
