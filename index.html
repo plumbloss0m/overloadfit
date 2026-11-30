@@ -1,85 +1,38 @@
 <!DOCTYPE html>
 <html lang="ko" class="dark">
-  <style>
-  /* 1. 화면 전체가 오른쪽 메뉴 영역을 넘지 않도록 여백 확보 */
-  body {
-    padding-right: 74px !important;
-    padding-bottom: 32px !important;
-    box-sizing: border-box !important;
-  }
-
-  /* 2. 하단 메뉴바를 오른쪽 세로 정렬(상태바 아래쪽 위치)로 이동 */
-  nav {
-    position: fixed !important;
-    top: auto !important;
-    bottom: 24px !important;
-    right: 8px !important;
-    left: auto !important;
-    transform: none !important;
-    width: 58px !important;
-    max-width: 58px !important;
-    padding: 8px 4px !important;
-    border-radius: 20px !important;
-    z-index: 50 !important;
-  }
-
-  /* 메뉴 내부 버튼 세로 배치 */
-  nav > div,
-  nav > ul {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 6px !important;
-    width: 100% !important;
-  }
-
-  nav button {
-    width: 100% !important;
-    padding: 8px 2px !important;
-    font-size: 10px !important;
-    flex-direction: column !important;
-    gap: 2px !important;
-  }
-</style>
-
 <head>
-  <!-- 아이폰 홈 화면 아이콘 & 앱 이름 설정 -->
-<title>OverloadFit</title>
-<meta name="apple-mobile-web-app-title" content="OverloadFit">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link id="apple-icon" rel="apple-touch-icon" sizes="180x180">
-<script>
-  (function() {
-    const c = document.createElement('canvas');
-    c.width = 180; c.height = 180;
-    const ctx = c.getContext('2d');
-    const g = ctx.createLinearGradient(0, 0, 180, 180);
-    g.addColorStop(0, '#10B981');
-    g.addColorStop(1, '#06B6D4');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 180, 180);
-    ctx.fillStyle = '#09090B';
-    ctx.beginPath();
-    ctx.moveTo(102, 28);
-    ctx.lineTo(44, 102);
-    ctx.lineTo(86, 102);
-    ctx.lineTo(78, 152);
-    ctx.lineTo(136, 78);
-    ctx.lineTo(94, 78);
-    ctx.closePath();
-    ctx.fill();
-    document.getElementById('apple-icon').href = c.toDataURL('image/png');
-  })();
-</script>
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="오버로드 핏" />
   <meta name="theme-color" content="#09090B" />
-  <title>OverloadFit v4 — 프리미엄 점진적 과부하 운동 관리</title>
+  <title>오버로드 핏</title>
+  <link id="apple-icon" rel="apple-touch-icon" sizes="180x180" />
+  <script>
+    // 아이폰 홈 화면 전용 180x180 초록-시안 번개 아이콘 자동 생성
+    (function() {
+      const c = document.createElement('canvas');
+      c.width = 180; c.height = 180;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 180, 180);
+      g.addColorStop(0, '#10B981');
+      g.addColorStop(1, '#06B6D4');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 180, 180);
+      ctx.fillStyle = '#09090B';
+      ctx.beginPath();
+      ctx.moveTo(102, 28);
+      ctx.lineTo(44, 102);
+      ctx.lineTo(86, 102);
+      ctx.lineTo(78, 152);
+      ctx.lineTo(136, 78);
+      ctx.lineTo(94, 78);
+      ctx.closePath();
+      ctx.fill();
+      document.getElementById('apple-icon').href = c.toDataURL('image/png');
+    })();
+  </script>
 
   <!-- Pretendard Variable Font -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -199,6 +152,65 @@
     .timer-bottom {
       bottom: calc(5.5rem + var(--safe-bottom));
     }
+
+    /* 세로 화면: 우측 상태창 회피 여백 + 우측 하단 세로 플로팅 독 */
+    @media (orientation: portrait) {
+      body {
+        padding-right: 74px !important;
+        padding-bottom: 32px !important;
+        box-sizing: border-box !important;
+      }
+
+      .safe-bottom-pad {
+        padding-bottom: calc(2.5rem + var(--safe-bottom)) !important;
+      }
+
+      div[class*="fixed"][class*="inset-0"] {
+        padding-right: 74px !important;
+        box-sizing: border-box !important;
+      }
+
+      #restTimerPill {
+        left: 12px !important;
+        right: 74px !important;
+        bottom: calc(1rem + var(--safe-bottom)) !important;
+        width: auto !important;
+        max-width: none !important;
+        transform: none !important;
+      }
+
+      nav {
+        position: fixed !important;
+        top: auto !important;
+        bottom: calc(1.5rem + var(--safe-bottom)) !important;
+        right: 8px !important;
+        left: auto !important;
+        transform: none !important;
+        width: 58px !important;
+        max-width: 58px !important;
+        z-index: 40 !important;
+      }
+
+      nav > div {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 8px 4px !important;
+        border-radius: 22px !important;
+      }
+
+      nav button {
+        width: 100% !important;
+        padding: 8px 2px !important;
+        border-radius: 16px !important;
+      }
+
+      nav button span {
+        font-size: 9px !important;
+        line-height: 1.1 !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-obsidian text-zinc-100 min-h-screen flex flex-col selection:bg-emerald-500/30 relative">
@@ -216,7 +228,7 @@
         <div>
           <div class="flex items-center gap-1.5">
             <h1 class="text-[15px] font-extrabold tracking-tight text-white leading-none">OverloadFit</h1>
-            <span class="px-1.5 py-0.5 rounded-md bg-white/[0.07] border border-white/10 text-[9px] font-bold text-emerald-300 tracking-wide">v4</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-white/[0.07] border border-white/10 text-[9px] font-bold text-emerald-300 tracking-wide">v5</span>
           </div>
           <p class="text-[10px] font-medium text-zinc-400 mt-0.5 tracking-tight">점진적 과부하 · 과학 기반 트래커</p>
         </div>
@@ -450,6 +462,15 @@
             오늘 부위 적용 →
           </button>
         </div>
+
+        <!-- 이번 주 부족 볼륨 (<10세트) 상태 바 -->
+        <div id="weeklyUndertrainedBox" class="rounded-2xl bg-zinc-950/75 border border-cyan-500/20 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-cyan-300">📊 이번 주 부족 볼륨 (&lt;10세트)</span>
+            <span id="undertrainedSummaryBadge" class="text-[10px] font-bold text-zinc-400 tabular-nums">월~일 기준</span>
+          </div>
+          <div id="undertrainedChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
       </div>
 
       <!-- Configuration Card -->
@@ -487,6 +508,21 @@
           <label class="relative inline-flex items-center cursor-pointer">
             <input type="checkbox" id="preferSTierToggle" checked onchange="togglePreferSTier()" class="sr-only peer" />
             <div class="w-10 h-6 bg-zinc-800 border border-white/10 rounded-full peer peer-checked:bg-amber-400 after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+          </label>
+        </div>
+
+        <!-- Weekly Under-trained Muscle Auto-Boost Toggle -->
+        <div class="flex items-center justify-between bg-cyan-500/[0.08] border border-cyan-400/25 rounded-2xl px-3.5 py-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-1.5 py-0.5 rounded-md bg-gradient-to-r from-cyan-400 to-sky-400 text-zinc-950 text-[10px] font-black">AUTO</span>
+            <div>
+              <div class="text-xs font-bold text-cyan-200">주간 부족 부위(&lt;10세트) 자동 우선 보완</div>
+              <div class="text-[10px] text-cyan-300/70">덜 채운 부위에 S-Tier 종목·추가 세트 자동 배정</div>
+            </div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="boostUndertrainedToggle" checked onchange="toggleBoostUndertrained()" class="sr-only peer" />
+            <div class="w-10 h-6 bg-zinc-800 border border-white/10 rounded-full peer peer-checked:bg-cyan-400 after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
           </label>
         </div>
 
@@ -1243,6 +1279,7 @@
       splitMode: 'upper_lower',
       workoutDays: [1, 3, 5, 6], // 화·목·토·일
       preferSTier: true,
+      boostUndertrained: true,
       workoutLogs: [],
       inbodyLogs: [],
       customExercises: []
@@ -1287,6 +1324,7 @@
         if (parsed.splitMode) state.splitMode = parsed.splitMode;
         if (Array.isArray(parsed.workoutDays)) state.workoutDays = parsed.workoutDays;
         if (typeof parsed.preferSTier === 'boolean') state.preferSTier = parsed.preferSTier;
+        if (typeof parsed.boostUndertrained === 'boolean') state.boostUndertrained = parsed.boostUndertrained;
         if (Array.isArray(parsed.workoutLogs)) state.workoutLogs = parsed.workoutLogs;
         if (Array.isArray(parsed.inbodyLogs)) state.inbodyLogs = parsed.inbodyLogs;
         if (Array.isArray(parsed.customExercises)) state.customExercises = parsed.customExercises;
@@ -1303,6 +1341,7 @@
           splitMode: state.splitMode,
           workoutDays: state.workoutDays,
           preferSTier: state.preferSTier,
+          boostUndertrained: state.boostUndertrained,
           workoutLogs: state.workoutLogs,
           inbodyLogs: state.inbodyLogs,
           customExercises: state.customExercises
@@ -1903,8 +1942,36 @@
     };
 
     // ==================== 8. TAB 2: AI ROUTINE RECOMMENDER ====================
+    // 이번 주(월~일) 부위별 완료 본세트 수 집계
+    function getCurrentWeekMuscleSets() {
+      const counts = { "어깨": 0, "가슴": 0, "등": 0, "하체": 0, "이두": 0, "삼두": 0, "복근": 0 };
+      const now = new Date();
+      const dayOfWeek = now.getDay() === 0 ? 6 : now.getDay() - 1;
+      const monday = new Date(now);
+      monday.setDate(now.getDate() - dayOfWeek);
+      const mondayStr = `${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, '0')}-${String(monday.getDate()).padStart(2, '0')}`;
+
+      state.workoutLogs.forEach(log => {
+        if ((log.date || '') >= mondayStr) {
+          (log.exercises || []).forEach(ex => {
+            let m = ex.muscle;
+            if (m === '코어') m = '복근';
+            if (m === '팔') m = '이두';
+            const workLen = (ex.sets || []).filter(s => !s.isWarmup).length;
+            if (counts[m] !== undefined) counts[m] += workLen;
+          });
+        }
+      });
+      return counts;
+    }
+
     window.togglePreferSTier = function() {
       state.preferSTier = document.getElementById('preferSTierToggle').checked;
+      saveToStorage();
+    };
+
+    window.toggleBoostUndertrained = function() {
+      state.boostUndertrained = document.getElementById('boostUndertrainedToggle').checked;
       saveToStorage();
     };
 
@@ -1916,6 +1983,39 @@
       document.getElementById('todaySplitName').textContent = todayAssign ? todayAssign.label : '휴식일';
       document.getElementById('routineEquipCount').textContent = state.selectedEquipment.length;
       document.getElementById('preferSTierToggle').checked = state.preferSTier;
+      document.getElementById('boostUndertrainedToggle').checked = state.boostUndertrained;
+
+      // 이번 주 부족 볼륨(<10세트) 칩 렌더링
+      const weekSets = getCurrentWeekMuscleSets();
+      const underList = FOCUS_MUSCLES
+        .map(m => ({ muscle: m, sets: weekSets[m] || 0 }))
+        .filter(item => item.sets < 10)
+        .sort((a, b) => a.sets - b.sets);
+
+      const chipsEl = document.getElementById('undertrainedChips');
+      chipsEl.innerHTML = '';
+      if (underList.length === 0) {
+        chipsEl.innerHTML = `<span class="text-[11px] font-bold text-emerald-400">🎉 모든 부위가 이번 주 10세트 이상 달성했습니다!</span>`;
+      } else {
+        underList.forEach(item => {
+          const isZero = item.sets === 0;
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.onclick = () => {
+            if (!state.selectedFocus.includes(item.muscle)) {
+              state.selectedFocus.push(item.muscle);
+              renderRoutineTab();
+            }
+          };
+          chip.className = `px-2.5 py-1 rounded-full text-[11px] font-bold tabular-nums border transition active:scale-95 ${
+            isZero
+              ? 'bg-rose-500/15 border-rose-400/35 text-rose-300'
+              : 'bg-cyan-500/15 border-cyan-400/35 text-cyan-300'
+          }`;
+          chip.textContent = `${item.muscle} ${item.sets}/10`;
+          chipsEl.appendChild(chip);
+        });
+      }
 
       const focusEl = document.getElementById('focusMuscleChips');
       focusEl.innerHTML = '';
@@ -2016,6 +2116,12 @@
         .map(e => `${e.name}(${e.muscle})`)
         .join(', ');
 
+      const weekSets = getCurrentWeekMuscleSets();
+      const underSummary = FOCUS_MUSCLES
+        .filter(m => (weekSets[m] || 0) < 10)
+        .map(m => `${m}(${weekSets[m] || 0}/10세트)`)
+        .join(', ');
+
       const systemPrompt = "당신은 최신 근비대 스포츠 과학(신장성 근비대, EMG, 장력 곡선) 및 점진적 과부하 전문 트레이너입니다. 사용자가 보유한 기구만 활용해 한국어 웨이트 루틴을 JSON으로 반환하세요.";
       const userPrompt = `
         - 보유 기구: ${state.selectedEquipment.join(', ')}
@@ -2024,6 +2130,7 @@
         - 목표: ${state.selectedGoal}
         - S-Tier 우선 배치: ${state.preferSTier ? 'ON (가능한 아래 S-Tier 종목 우선 배치)' : 'OFF'}
         - 보유 기구 기반 S-Tier 종목: ${availSTierNames || '없음'}
+        - 주간 부족 부위 자동 우선 보완: ${state.boostUndertrained ? `ON (이번 주 10세트 미만 부위: ${underSummary || '없음'}. 부족 부위에 추가 세트나 S-Tier 종목을 우선 배정하고 boostReason에 보완 사유를 1줄로 명시)` : 'OFF'}
         4~6개 종목으로 구성하고 targetMuscle은 '어깨','가슴','등','하체','이두','삼두','복근' 중 하나로 지정하세요.
       `;
 
@@ -2049,7 +2156,8 @@
                     sets: { type: "INTEGER" },
                     reps: { type: "STRING" },
                     restSeconds: { type: "INTEGER" },
-                    overloadTip: { type: "STRING" }
+                    overloadTip: { type: "STRING" },
+                    boostReason: { type: "STRING" }
                   },
                   required: ["name", "targetMuscle", "equipment", "sets", "reps", "restSeconds", "overloadTip"]
                 }
@@ -2078,7 +2186,14 @@
     };
 
     function generateLocalSmartRoutine(overrideMuscles = null, titleOverride = null) {
-      const targets = overrideMuscles || state.selectedFocus;
+      const weekSets = getCurrentWeekMuscleSets();
+      let targets = [...(overrideMuscles || state.selectedFocus)];
+
+      // 주간 부족 부위(<10세트) 자동 우선 보완: 부족한 부위 순으로 정렬
+      if (state.boostUndertrained) {
+        targets.sort((a, b) => (weekSets[a] || 0) - (weekSets[b] || 0));
+      }
+
       let pool = BUILTIN_EXERCISES.filter(ex =>
         targets.includes(ex.muscle) && (state.selectedEquipment.includes(ex.equipment) || ex.equipment === '맨몸')
       );
@@ -2105,22 +2220,32 @@
       const repsStr = isStrength ? "5~6회" : state.selectedGoal === '컨디셔닝' ? "12~15회" : "8~10회";
       const restSec = isStrength ? 150 : state.selectedGoal === '컨디셔닝' ? 60 : 90;
 
+      const underBoostedNames = state.boostUndertrained
+        ? targets.filter(m => (weekSets[m] || 0) < 10)
+        : [];
+
       state.generatedRoutine = {
         isAI: false,
         routineTitle: titleOverride || `${targets.join(' · ')} ${state.preferSTier ? 'S-Tier ' : ''}${state.selectedGoal} 루틴`,
-        summary: `보유 기구(${state.selectedEquipment.length}개) 중 ${state.preferSTier ? '최신 근비대 연구 기반 S-Tier 운동을 우선 배치한' : '균형 있게 조합한'} ${state.selectedDuration} 루틴입니다.`,
+        summary: `보유 기구(${state.selectedEquipment.length}개) 중 ${state.preferSTier ? 'S-Tier 종목을 우선 배치하고 ' : ''}${underBoostedNames.length > 0 ? `이번 주 부족 부위(${underBoostedNames.join(', ')})를 자동 보완한 ` : ''}${state.selectedDuration} 루틴입니다.`,
         warmupGuide: "첫 복합관절 종목에서 '+ 워밍업' 버튼을 눌러 50%(10회)→70%(5회)→85%(2회) 점진적 워밍업을 진행하세요.",
-        exercises: picked.map((ex, idx) => ({
-          name: ex.name,
-          targetMuscle: ex.muscle,
-          equipment: ex.equipment,
-          sets: idx === 0 ? 4 : 3,
-          reps: repsStr,
-          restSeconds: idx === 0 ? restSec + 30 : restSec,
-          overloadTip: isStrength
-            ? "전 세트 목표 횟수 완수 시 다음 세션 +2.5kg 증량"
-            : "상단 횟수 달성 시 +2.5kg 증량, 미달 시 다음 세션 +1~2회 도전"
-        }))
+        exercises: picked.map((ex, idx) => {
+          const curSets = weekSets[ex.muscle] || 0;
+          const isUnder = state.boostUndertrained && curSets < 10;
+          const baseSets = idx === 0 ? 4 : 3;
+          return {
+            name: ex.name,
+            targetMuscle: ex.muscle,
+            equipment: ex.equipment,
+            sets: isUnder ? Math.min(5, baseSets + 1) : baseSets,
+            reps: repsStr,
+            restSeconds: idx === 0 ? restSec + 30 : restSec,
+            boostReason: isUnder ? `이번 주 ${ex.muscle} 볼륨 부족(${curSets}/10세트) 보완 (+1세트)` : '',
+            overloadTip: isStrength
+              ? "전 세트 목표 횟수 완수 시 다음 세션 +2.5kg 증량"
+              : "상단 횟수 달성 시 +2.5kg 증량, 미달 시 다음 세션 +1~2회 도전"
+          };
+        })
       };
       renderGeneratedRoutine();
     }
@@ -2166,6 +2291,7 @@
             <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/[0.06] text-cyan-300">${ex.targetMuscle}</span>
           </div>
           ${isSTier ? `<div class="pl-6 text-[11px] text-amber-300/90 font-medium">🔬 ${meta.shortEvidence}</div>` : ''}
+          ${ex.boostReason ? `<div class="pl-6 text-[11px] text-cyan-300 font-bold">🎯 ${ex.boostReason}</div>` : ''}
           <div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400 pl-6 tabular-nums">
             <span>기구: <strong class="text-zinc-200">${ex.equipment}</strong></span>
             <span>·</span>
@@ -3252,4 +3378,3 @@
   </script>
 </body>
 </html>
-
