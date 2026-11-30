@@ -1,6 +1,36 @@
 <!DOCTYPE html>
 <html lang="ko" class="dark">
 <head>
+  <!-- 아이폰 홈 화면 아이콘 & 앱 이름 설정 -->
+<title>OverloadFit</title>
+<meta name="apple-mobile-web-app-title" content="OverloadFit">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link id="apple-icon" rel="apple-touch-icon" sizes="180x180">
+<script>
+  (function() {
+    const c = document.createElement('canvas');
+    c.width = 180; c.height = 180;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 180, 180);
+    g.addColorStop(0, '#10B981');
+    g.addColorStop(1, '#06B6D4');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 180, 180);
+    ctx.fillStyle = '#09090B';
+    ctx.beginPath();
+    ctx.moveTo(102, 28);
+    ctx.lineTo(44, 102);
+    ctx.lineTo(86, 102);
+    ctx.lineTo(78, 152);
+    ctx.lineTo(136, 78);
+    ctx.lineTo(94, 78);
+    ctx.closePath();
+    ctx.fill();
+    document.getElementById('apple-icon').href = c.toDataURL('image/png');
+  })();
+</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
